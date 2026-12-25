@@ -31,52 +31,59 @@
   #app { min-height: 100vh; display: none; }
   .header {
     position: sticky; top: 0; z-index: 10;
-    background: var(--paper);
-    padding: 18px 16px 10px;
-    display: flex; justify-content: space-between; align-items: baseline;
-    border-bottom: 1px solid var(--divider);
+    background: rgba(247,241,232,0.85);
+    -webkit-backdrop-filter: saturate(180%) blur(16px); backdrop-filter: saturate(180%) blur(16px);
+    padding: 0 16px; min-height: 44px;
+    display: flex; justify-content: space-between; align-items: center;
+    border-bottom: 0.5px solid var(--divider);
   }
-  .brand { font-style: italic; font-size: 20px; }
-  .screen { padding: 16px 16px calc(90px + env(safe-area-inset-bottom)); }
+  .brand { font-size: 17px; font-weight: 600; letter-spacing: 0.5px; }
+  .screen { padding: 12px 12px calc(64px + env(safe-area-inset-bottom)); }
   .card {
-    background: var(--surface); border-radius: 8px; padding: 16px; margin-bottom: 12px;
-    box-shadow: 0 1px 2px rgba(36,48,61,0.06);
+    background: var(--surface); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px;
   }
+  .homelink { display: inline-flex; align-items: center; gap: 5px; min-height: 44px; padding-right: 10px; font-size: 14px; color: var(--plum); text-decoration: none; }
+  .homelink svg { width: 9px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .loginhome { position: absolute; top: env(safe-area-inset-top); left: 16px; }
   .btn {
-    border: none; border-radius: 24px; padding: 10px 22px;
+    border: none; border-radius: 22px; padding: 9px 20px;
     background: var(--plum); color: var(--surface);
     font-weight: 500; font-size: 14px; cursor: pointer;
   }
   .btn:disabled { opacity: 0.5; }
   .btn.ghost { background: transparent; color: var(--plum); border: 1px solid var(--plum); }
+  .maskpw { -webkit-text-security: disc; text-security: disc; }
   .tabbar {
     position: fixed; bottom: 0; left: 0; right: 0;
-    background: var(--surface); border-top: 1px solid var(--divider);
-    display: flex; padding: 8px 0 calc(8px + env(safe-area-inset-bottom));
+    background: rgba(255,253,249,0.88);
+    -webkit-backdrop-filter: saturate(180%) blur(16px); backdrop-filter: saturate(180%) blur(16px);
+    border-top: 0.5px solid var(--divider);
+    display: flex; padding: 5px 0 calc(3px + env(safe-area-inset-bottom));
   }
   .tabbtn {
     flex: 1; border: none; background: none; display: flex;
-    flex-direction: column; align-items: center; gap: 3px; cursor: pointer;
-    color: var(--muted); font-size: 10px; padding: 4px 0;
+    flex-direction: column; align-items: center; gap: 1px; cursor: pointer;
+    color: var(--muted); font-size: 10px; padding: 2px 0;
   }
   .tabbtn.active { color: var(--plum); }
-  .tabbtn .icon { font-size: 18px; }
+  .tabbtn .icon { display: block; width: 24px; height: 24px; }
+  .tabbtn .icon svg { width: 24px; height: 24px; display: block; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
   input, textarea {
     width: 100%; border: none; border-bottom: 1px solid var(--divider);
     padding: 10px 2px; font-size: 16px; color: var(--ink); background: transparent;
     outline: none; font-family: inherit; border-radius: 0;
   }
   textarea {
-    border: 1px solid var(--divider); border-radius: 8px; padding: 16px;
-    line-height: 1.5; resize: none; background: var(--surface);
+    border: none; border-radius: 12px; padding: 12px 14px;
+    line-height: 1.45; resize: none; background: var(--surface);
   }
-  .compose { display: flex; flex-direction: column; height: calc(100vh - 150px); height: calc(100dvh - 150px); }
-  .entry { display: flex; margin-bottom: 18px; }
+  .compose { display: flex; flex-direction: column; height: calc(100vh - 130px); height: calc(100dvh - 130px); }
+  .entry { display: flex; margin-bottom: 10px; }
   .entry.self { justify-content: flex-end; }
   .entry.other { justify-content: flex-start; }
   .entrycard {
-    max-width: 88%; width: 100%; background: var(--surface); border-radius: 6px;
-    padding: 14px 16px; box-shadow: 0 1px 2px rgba(36,48,61,0.06);
+    max-width: 94%; width: 100%; background: var(--surface); border-radius: 14px;
+    padding: 10px 14px;
   }
   .emojirow { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
   .emojibtn { border: 1px solid var(--divider); background: var(--surface); border-radius: 6px; font-size: 16px; padding: 4px 8px; cursor: pointer; }
@@ -92,7 +99,7 @@
   label { font-size: 11px; color: var(--muted); display: block; margin-top: 12px; }
   label:first-child { margin-top: 0; }
   .calnav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-  .calnavbtn { border: none; background: var(--surface); border-radius: 8px; width: 36px; height: 36px; font-size: 16px; cursor: pointer; box-shadow: 0 1px 2px rgba(36,48,61,0.06); }
+  .calnavbtn { color: var(--plum); border: none; background: var(--surface); border-radius: 8px; width: 36px; height: 36px; font-size: 16px; cursor: pointer; box-shadow: 0 1px 2px rgba(36,48,61,0.06); }
   .calmonth { font-size: 15px; font-weight: 600; }
   .calgrid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
   .calweekday { text-align: center; font-size: 10px; color: var(--muted); padding-bottom: 4px; }
@@ -127,6 +134,8 @@
   var SUPABASE_KEY = "sb_publishable_TZDowe-IffafqovQm4sLQw_-9Im1bGv";
   var EMOJIS = ["😊","😔","😍","😤","😴","🥳","😰","🙏","😂","🥰"];
   var POLL_MS = 60000;
+  // Main page with the buttons for all three household apps.
+  var HOME_URL = "https://gleeful-crumble-6d19c2.netlify.app/";
 
   var state = {
     sb: null, user: null, userId: null, loaded: false, refreshing: false,
@@ -134,7 +143,7 @@
     tab: "dashboard",
     calMonth: new Date(new Date().getFullYear(), new Date().getMonth(), 1),
     calSelected: localYMD(new Date()),
-    login: { step: "email", usePassword: false, email: "", password: "", code: "", busy: false, msg: "", err: "" },
+    login: { step: "email", usePassword: false, email: loadLastEmail(), password: "", code: "", busy: false, msg: "", err: "" },
     draftId: null, draftText: "", draftStatus: "",
     error: ""
   };
@@ -142,6 +151,16 @@
   // ---------- small helpers ----------
 
   function $(id) { return document.getElementById(id); }
+
+  // Remember only the email on this device (not the password), so sign-in starts pre-filled.
+  function loadLastEmail() {
+    try { return localStorage.getItem("lastEmail") || ""; }
+    catch (e) { console.warn("Could not read saved email:", e); return ""; }
+  }
+  function saveLastEmail(v) {
+    try { localStorage.setItem("lastEmail", v); }
+    catch (e) { console.warn("Could not save email:", e); }
+  }
   function pad2(n) { return n < 10 ? "0" + n : "" + n; }
   function localYMD(d) { return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); }
   function parseYMD(s) {
@@ -293,6 +312,7 @@
         options: { shouldCreateUser: false, emailRedirectTo: location.origin + location.pathname }
       });
       if (r.error) throw r.error;
+      saveLastEmail(L.email.trim());
       L.step = "code"; L.code = "";
       L.msg = "Check your email. Type the code here (best on the home-screen app), or tap the link in the email.";
     } catch (err) { L.err = friendly(err); }
@@ -306,6 +326,7 @@
     try {
       var r = await state.sb.auth.verifyOtp({ email: L.email.trim(), token: L.code.trim(), type: "email" });
       if (r.error) throw r.error;
+      saveLastEmail(L.email.trim());
       L.busy = false;
       await startSession(r.data.session);
       return;
@@ -320,6 +341,7 @@
     try {
       var r = await state.sb.auth.signInWithPassword({ email: L.email.trim(), password: L.password });
       if (r.error) throw r.error;
+      saveLastEmail(L.email.trim());
       L.busy = false; L.password = "";
       await startSession(r.data.session);
       return;
@@ -338,7 +360,7 @@
     state.profiles = []; state.couple = null; state.entries = []; state.reactions = []; state.moods = [];
     state.draftId = null; state.draftText = ""; state.draftStatus = ""; state.error = "";
     state.tab = "dashboard";
-    state.login = { step: "email", usePassword: false, email: "", password: "", code: "", busy: false, msg: "", err: "" };
+    state.login = { step: "email", usePassword: false, email: loadLastEmail(), password: "", code: "", busy: false, msg: "", err: "" };
     hideStatus(); render();
   }
 
@@ -422,7 +444,8 @@
         .select().single();
       if (r.error) throw r.error;
       state.reactions.push(r.data); state.error = ""; render();
-    } catch (err) { setError("Sending reaction", err); }
+      return true;
+    } catch (err) { setError("Sending reaction", err); return false; }
   }
 
   async function setMood(emoji) {
@@ -488,9 +511,30 @@
     render();
   }
 
+  // Link back to the household main page. Text still being saved is saved first. If that fails, the page
+  // stays open with the error showing, and a second tap leaves anyway.
+  function homeLink(extraClass) {
+    var a = el("a", { class: "homelink" + (extraClass ? " " + extraClass : ""), href: HOME_URL, onclick: function (e) {
+      if (!saveTimer && state.draftStatus !== "Saving…") return;
+      e.preventDefault();
+      flushDraft();
+      var slow = new Promise(function (r) { setTimeout(r, 4000); });
+      Promise.race([saveChain, slow]).then(function () {
+        if (state.draftStatus === "Saved" || !state.draftText.trim()) window.location.href = HOME_URL;
+        else {
+          if (document.activeElement) document.activeElement.blur();   // otherwise the banner waits for the text box
+          setError("Leaving", new Error("Your latest text is not saved yet. Tap Main page again to leave without it."));
+        }
+      });
+    } });
+    a.innerHTML = '<svg viewBox="0 0 10 16" aria-hidden="true"><path d="M8 2 2 8l6 6"/></svg><span>Main page</span>';
+    return a;
+  }
+
   function renderLogin() {
     var L = state.login;
     var wrap = el("div", { class: "loginwrap" });
+    wrap.appendChild(homeLink("loginhome"));
     wrap.appendChild(el("div", { class: "brand", style: "font-size:28px;margin-bottom:8px;", text: "善與堯" }));
     var sub = L.step === "code" ? "Enter the code from your email" : (L.usePassword ? "Sign in with your password" : "Sign in with your email");
     wrap.appendChild(el("div", { style: "color:var(--muted);font-size:13px;margin-bottom:28px;", text: sub }));
@@ -511,7 +555,9 @@
       emailInput.addEventListener("input", function (e) { L.email = e.target.value; });
       form.appendChild(emailInput);
       if (L.usePassword) {
-        var pwInput = el("input", { type: "password", autocomplete: "current-password", placeholder: "Password", value: L.password });
+        // Deliberately NOT type="password": that makes iOS offer to save the password. This is a plain
+        // text field drawn as dots, so only the email is remembered (by this app, in loadLastEmail).
+        var pwInput = el("input", { type: "text", class: "maskpw", autocomplete: "off", autocapitalize: "none", autocorrect: "off", spellcheck: "false", "data-field": "pass", placeholder: "Password", value: L.password });
         pwInput.addEventListener("input", function (e) { L.password = e.target.value; });
         form.appendChild(pwInput);
       }
@@ -537,6 +583,7 @@
 
   function renderUnpaired(mine) {
     var wrap = el("div", { class: "loginwrap" });
+    wrap.appendChild(homeLink("loginhome"));
     wrap.appendChild(el("div", { class: "brand", style: "font-size:24px;margin-bottom:12px;", text: "善與堯" }));
     wrap.appendChild(el("div", { style: "font-size:14px;text-align:center;max-width:300px;line-height:1.5;margin-bottom:20px;",
       text: mine ? "This account isn't paired with a couple yet." : "No profile was found for this account." }));
@@ -547,10 +594,11 @@
 
   function renderHeader() {
     var h = el("div", { class: "header" });
+    h.appendChild(homeLink());
     h.appendChild(el("span", { class: "brand", text: "善與堯" }));
-    var right = el("span", { style: "display:flex;align-items:baseline;gap:12px;" });
-    right.appendChild(el("button", { class: "link-btn", text: "↻", style: "font-size:16px;", onclick: refresh }));
-    right.appendChild(el("span", { text: nameOf(state.userId), style: "font-size:11px;color:var(--plum);" }));
+    var right = el("span", { style: "display:flex;align-items:center;gap:12px;" });
+    right.appendChild(el("button", { class: "link-btn", text: "↻", style: "font-size:18px;color:var(--plum);", onclick: refresh }));
+    right.appendChild(el("span", { text: nameOf(state.userId), style: "font-size:13px;color:var(--muted);" }));
     h.appendChild(right);
     return h;
   }
@@ -585,7 +633,7 @@
       state.reactions.filter(function (r) { return r.entry_id === entry.id; }).forEach(function (r) { card.appendChild(reactionNode(r)); });
 
       var reactBox = el("div", { style: "margin-top:10px;" });
-      var open = false, replyText = "";
+      var open = false, replyText = "", picked = null;
       var draw = function () {
         reactBox.innerHTML = "";
         if (!open) {
@@ -593,16 +641,37 @@
           return;
         }
         var emojiRow = el("div", { class: "emojirow" });
+        var emojiBtns = [];
+        var sendBtn = el("button", {
+          class: "btn", text: "Send", style: "padding:8px 20px;font-size:13px;",
+          disabled: picked ? "disabled" : null,
+          onclick: function () {
+            if (!picked || sendBtn.disabled) return;
+            sendBtn.disabled = true; // stop a double tap sending twice
+            addReaction(entry.id, picked, replyText.trim()).then(function (ok) { if (!ok) sendBtn.disabled = false; });
+          }
+        });
+        if (!picked) sendBtn.disabled = true;
         EMOJIS.forEach(function (em) {
-          emojiRow.appendChild(el("button", { class: "emojibtn", text: em, onclick: function () { addReaction(entry.id, em, replyText.trim()); } }));
+          var b = el("button", {
+            class: "emojibtn" + (picked === em ? " selected" : ""), text: em,
+            onclick: function () {
+              picked = em;
+              emojiBtns.forEach(function (x) { x.classList.toggle("selected", x.textContent === em); });
+              sendBtn.disabled = false;
+            }
+          });
+          emojiBtns.push(b);
+          emojiRow.appendChild(b);
         });
         reactBox.appendChild(emojiRow);
-        var inputRow = el("div", { style: "display:flex;gap:6px;margin-top:8px;" });
-        var input = el("input", { placeholder: "Add a note (optional)", value: replyText });
+        var input = el("input", { placeholder: "Add a note (optional)", value: replyText, style: "margin-top:8px;" });
         input.addEventListener("input", function (e) { replyText = e.target.value; });
-        inputRow.appendChild(input);
-        inputRow.appendChild(el("button", { class: "link-btn", text: "✕", onclick: function () { open = false; draw(); } }));
-        reactBox.appendChild(inputRow);
+        reactBox.appendChild(input);
+        var actions = el("div", { style: "display:flex;justify-content:space-between;align-items:center;margin-top:10px;" });
+        actions.appendChild(el("button", { class: "link-btn", text: "Cancel", onclick: function () { open = false; picked = null; replyText = ""; draw(); } }));
+        actions.appendChild(sendBtn);
+        reactBox.appendChild(actions);
       };
       draw();
       card.appendChild(reactBox);
@@ -820,17 +889,19 @@
   function renderTabbar() {
     var bar = el("div", { class: "tabbar" });
     var tabs = [
-      { id: "feed", label: "Feed", icon: "📖" },
-      { id: "compose", label: "Write", icon: "✏️" },
-      { id: "dashboard", label: "Us", icon: "📊" },
-      { id: "calendar", label: "Calendar", icon: "📅" },
-      { id: "settings", label: "Settings", icon: "⚙️" }
+      { id: "feed", label: "Feed", svg: '<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/>' },
+      { id: "compose", label: "Write", svg: '<path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>' },
+      { id: "dashboard", label: "Us", svg: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>' },
+      { id: "calendar", label: "Calendar", svg: '<rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/>' },
+      { id: "settings", label: "Settings", svg: '<circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/>' }
     ];
     tabs.forEach(function (t) {
+      var icon = el("span", { class: "icon" });
+      icon.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + t.svg + "</svg>";
       bar.appendChild(el("button", {
         class: "tabbtn" + (state.tab === t.id ? " active" : ""),
         onclick: function () { if (state.tab === "compose") flushDraft(); state.tab = t.id; render(); }
-      }, [el("span", { class: "icon", text: t.icon }), el("span", { text: t.label })]));
+      }, [icon, el("span", { text: t.label })]));
     });
     return bar;
   }
